@@ -27,11 +27,19 @@ jobs:
         with:
           node-version: 20
 
+      - name: Check project files
+        run: |
+          pwd
+          ls -la
+          test -f package.json
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps --ignore-scripts
 
       - name: Generate Android project
-        run: npx expo prebuild --platform android --non-interactive --no-install
+        env:
+          CI: "1"
+        run: npx expo prebuild --platform android --no-install
 
       - name: Build debug APK
         working-directory: android
